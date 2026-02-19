@@ -1,0 +1,324 @@
+.contact_text {
+  margin-top: 30px;
+  overflow-x: clip;
+
+  .contacts {
+    position: relative; // h1 жана p элементтери сүрөттүн үстүндө болушу үчүн
+    img {
+      width: 100%;
+      object-fit: cover;
+      height: 400px;
+      padding: 0 30px;
+    }
+    h1 {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%); // Борборго түздөө
+    }
+    p {
+      position: absolute;
+      top: 170px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: min(760px, calc(100% - 32px));
+      line-height: 1.45;
+    }
+  }
+  .contact {
+    background:
+      radial-gradient(circle at top left, #ff4da6, transparent 60%),
+      radial-gradient(circle at bottom right, #ff99cc, transparent 60%);
+    .contact1 {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+
+      .contact2 {
+        width: 250px;
+        height: 180px;
+        // background-color: #f8e0e6;
+        background:
+          radial-gradient(circle at top left, #ff4da6, transparent 60%),
+          radial-gradient(circle at bottom right, #ff99cc, transparent 60%);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 30px;
+
+        // Анимациянын негизги жөндөөлөрү
+        animation-duration: 2.5s;
+        animation-iteration-count: infinite;
+        animation-name: pulse_animation;
+
+        img {
+          width: 35px;
+          height: 35px;
+          margin-bottom: 10px;
+        }
+        h2 {
+          font-size: 1.2rem;
+          margin: 5px 0;
+        }
+        h3 {
+          font-size: 1rem;
+          font-weight: normal;
+        }
+      }
+
+      // Кезектештирүү (Delay)
+      .whatsapp_pulse {
+        animation-delay: 0s;
+      }
+      .instagram_pulse {
+        animation-delay: 0.6s;
+      }
+      .address_pulse {
+        animation-delay: 1.2s;
+      }
+      .hours_pulse {
+        animation-delay: 1.8s;
+      }
+    }
+
+    // Карта жана форма бөлүгү
+    .in {
+      display: flex;
+      gap: 60px;
+      margin-top: 20px;
+      align-items: flex-start;
+
+      iframe {
+        width: 550px;
+        max-width: 100%;
+        height: 300px;
+        border: none;
+        border-radius: 10px;
+      }
+
+      .contact3 {
+        flex: 1;
+        margin-bottom: 40px;
+        .field {
+          position: relative;
+          margin-top: 25px;
+
+          input {
+            width: 100%;
+            height: 50px;
+            border-radius: 10px;
+            background-color: #fdf5f2;
+            border: 2px solid #ead7d1;
+            font-size: 16px;
+            outline: none;
+            padding: 0 15px;
+
+            &:focus + label,
+            &:valid + label {
+              top: -10px;
+              font-size: 12px;
+              background: white;
+              padding: 0 5px;
+            }
+          }
+
+          label {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: 0.3s;
+            pointer-events: none;
+          }
+        }
+
+        .in1 {
+          button {
+            margin-top: 20px;
+            width: 150px;
+            height: 45px;
+            background-color: #fdf5f2;
+            border: 2px solid #ead7d1;
+            border-radius: 25px;
+            cursor: pointer;
+            float: right;
+            transition: 0.3s;
+            &:hover {
+              background-color: #ead7d1;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Анимация эффектиси
+@keyframes pulse_animation {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+:global(html[data-theme="dark"]) {
+  .contact_text {
+    .contact {
+      .in {
+        .contact3 {
+          .field {
+            input {
+              background-color: #1f2735;
+              border-color: #465877;
+              color: #eef4ff;
+              caret-color: #d6e6ff;
+
+              &:focus {
+                border-color: #89b6ff;
+                box-shadow: 0 0 0 3px rgba(137, 182, 255, 0.18);
+              }
+
+              &:focus + label,
+              &:valid + label {
+                background: #141a24;
+                color: #d6e6ff;
+              }
+            }
+
+            label {
+              color: #c9d7ef;
+            }
+          }
+
+          .in1 {
+            button {
+              background-color: #1f2735;
+              border-color: #465877;
+              color: #eef4ff;
+
+              &:hover {
+                background-color: #2a3650;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .contact_text {
+    .in {
+      gap: 24px;
+      grid-template-columns: 1fr;
+      display: grid;
+
+      iframe {
+        width: 100%;
+        height: 300px;
+      }
+    }
+  }
+}
+
+@media (max-width: 840px) {
+  .contact_text {
+    .contacts {
+      img {
+        height: 300px;
+        padding: 0;
+      }
+
+      h1 {
+        top: 74px;
+        width: calc(100% - 24px);
+        text-align: center;
+        font-size: clamp(28px, 7vw, 44px);
+      }
+
+      p {
+        top: 130px;
+        width: calc(100% - 28px);
+        font-size: 14px;
+      }
+    }
+
+    .contact1 {
+      margin-top: 26px;
+      gap: 14px;
+      justify-content: center;
+
+      .contact2 {
+        width: min(100%, 280px);
+        height: 152px;
+
+        h2 {
+          font-size: 1.05rem;
+        }
+
+        h3 {
+          font-size: 0.95rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .contact_text {
+    margin-top: 18px;
+
+    .contacts {
+      h1 {
+        top: 58px;
+      }
+
+      p {
+        top: 106px;
+        font-size: 12px;
+      }
+    }
+
+    .contact1 {
+      .contact2 {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    .in {
+      iframe {
+        height: 240px;
+      }
+
+      .contact3 {
+        .field {
+          margin-top: 16px;
+
+          input {
+            height: 44px;
+            font-size: 14px;
+          }
+        }
+
+        .in1 {
+          button {
+            width: 100%;
+            float: none;
+          }
+        }
+      }
+    }
+  }
+}

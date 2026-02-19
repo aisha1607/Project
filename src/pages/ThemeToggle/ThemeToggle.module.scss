@@ -1,0 +1,57 @@
+.toggleButton {
+  --toggle-icon: #2b1a17;
+
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--toggle-icon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    transform 0.14s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.toggleButton:hover {
+  transform: translateY(-1px);
+  opacity: 0.85;
+}
+
+.toggleButton:active {
+  transform: scale(0.92);
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.pressed .iconWrap {
+  animation: iconTap 0.22s ease;
+}
+
+@keyframes iconTap {
+  0% {
+    transform: scale(0.75) rotate(-18deg);
+  }
+  60% {
+    transform: scale(1.12) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+:global(html[data-theme="dark"]) {
+  .toggleButton {
+    --toggle-icon: #f7f9ff;
+  }
+}

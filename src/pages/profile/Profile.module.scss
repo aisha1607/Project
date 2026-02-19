@@ -1,0 +1,299 @@
+// .profile_container {
+//   min-height: 100vh;
+//   background-color: #f9fafb;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   padding: 1rem;
+
+//   .profile_card {
+//     background: white;
+//     border-radius: 0.75rem;
+//     box-shadow:
+//       0 10px 15px -3px rgba(0, 0, 0, 0.1),
+//       0 4px 6px -2px rgba(0, 0, 0, 0.05);
+//     padding: 2rem;
+//     max-width: 28rem;
+//     width: 100%;
+//     position: relative; // X баскычы туура жайгашуусу үчүн керек
+//     transition: all 0.3s ease;
+
+//     &:hover {
+//       box-shadow:
+//         0 20px 25px -5px rgba(0, 0, 0, 0.1),
+//         0 10px 10px -5px rgba(0, 0, 0, 0.04);
+//     }
+
+//     // ❌ ЖАБУУ БАСКЫЧЫНЫН СТИЛИ
+//     .close_btn {
+//       position: absolute;
+//       top: 1rem;
+//       right: 1.2rem;
+//       background: none;
+//       border: none;
+//       font-size: 2rem;
+//       line-height: 1;
+//       color: #9ca3af;
+//       cursor: pointer;
+//       transition: color 0.2s ease;
+
+//       &:hover {
+//         color: #ef4444; // Чычканды алып барганда кызарат
+//       }
+//     }
+//   }
+
+//   .profile_content {
+//     text-align: center;
+//   }
+
+//   .avatar {
+//     width: 6rem;
+//     height: 6rem;
+//     margin: 0 auto 1.5rem;
+//     border-radius: 50%;
+//     background: linear-gradient(135deg, #f97316, #ea4c89);
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     color: white;
+//     font-size: 1.5rem;
+//     font-weight: bold;
+//   }
+
+//   .title {
+//     font-size: 1.5rem;
+//     font-weight: 700;
+//     color: #1f2937;
+//     margin-bottom: 1.5rem;
+//   }
+
+//   .info_section {
+//     margin-bottom: 2rem;
+//   }
+
+//   .info_item {
+//     padding: 1rem;
+//     background-color: #f9fafb;
+//     border-radius: 0.5rem;
+//     margin-bottom: 0.75rem;
+//     text-align: left;
+
+//     &:last-child {
+//       margin-bottom: 0;
+//     }
+//   }
+
+//   .label {
+//     font-weight: 500;
+//     color: #6b7280;
+//     margin-bottom: 0.25rem;
+//   }
+
+//   .value {
+//     color: #1f2937;
+//     word-break: break-word;
+//   }
+
+//   .actions {
+//     margin-top: 2rem;
+//   }
+
+//   .logout_btn {
+//     width: 100%;
+//     padding: 0.75rem 1.5rem;
+//     background: linear-gradient(135deg, #ef4444, #ec4899);
+//     color: white;
+//     font-weight: 600;
+//     border-radius: 0.5rem;
+//     border: none;
+//     box-shadow:
+//       0 4px 6px -1px rgba(0, 0, 0, 0.1),
+//       0 2px 4px -1px rgba(0, 0, 0, 0.06);
+//     transition: all 0.3s ease;
+//     cursor: pointer;
+
+//     &:hover {
+//       background: linear-gradient(135deg, #dc2626, #db2777);
+//       transform: scale(1.02);
+//     }
+//   }
+// }
+
+// .profile_container {
+// width: 100%;
+// min-height: 100vh;
+// background-color: #f9fafb;
+.profile_container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* 'center' эмес, 'flex-start' болсун */
+  padding-top: 100px; /* Навигация жаап калбашы үчүн боштук */
+  min-height: 100vh;
+  background-color: #f9fafb; // Фон кошуп койсоңуз жакшы көрүнөт
+}
+
+/* Flexbox'ту борборлоштуруу үчүн эмес, ички мазмунду жайгаштыруу үчүн колдонобуз */
+// display: flex;
+// justify-content: center;
+// align-items: flex-start; /* Өйдө жабышпаш үчүн flex-start кылабыз */
+
+/* Эң негизгиси: Navbar жаап калбашы үчүн жогорутан чоң боштук беребиз */
+//   padding: 120px 20px 40px 20px;
+//   box-sizing: border-box;
+// }
+
+.profile_card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 2.5rem 2rem;
+  max-width: 450px;
+  width: 100%;
+  position: relative; /* Жабуу баскычы үчүн */
+
+  /* Эгер Navbar өтө чоң болсо, ушул жерден margin-top менен жөндөсө болот */
+  margin-top: 20px;
+}
+
+.close_btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 2.5rem; /* Баскыч жакшы көрүнүшү үчүн чоңойттук */
+  line-height: 1;
+  color: #9ca3af;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+
+  &:hover {
+    color: #ef4444;
+    transform: scale(1.1);
+  }
+}
+
+.profile_content {
+  text-align: center;
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316, #ea4c89);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(234, 76, 137, 0.4);
+  }
+
+  .title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 2rem;
+  }
+}
+
+.info_section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.info_item {
+  padding: 1.25rem;
+  background-color: #f3f4f6;
+  border-radius: 0.75rem;
+  text-align: left;
+  border: 1px solid #e5e7eb;
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .value {
+    font-size: 1rem;
+    color: #1f2937;
+    font-weight: 600;
+    word-break: break-all;
+  }
+}
+
+.logout_btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #ef4444, #ec4899);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+
+  &:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .profile_container {
+    padding: 84px 12px 16px;
+  }
+
+  .profile_card {
+    margin-top: 0;
+    border-radius: 14px;
+    padding: 1.8rem 1rem 1.2rem;
+  }
+
+  .close_btn {
+    top: 8px;
+    right: 12px;
+    font-size: 2rem;
+  }
+
+  .profile_content {
+    .avatar {
+      width: 82px;
+      height: 82px;
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+    }
+
+    .title {
+      font-size: 1.45rem;
+      margin-bottom: 1.4rem;
+    }
+  }
+
+  .info_section {
+    gap: 0.8rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .info_item {
+    padding: 0.9rem;
+  }
+}

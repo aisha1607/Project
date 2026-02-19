@@ -1,0 +1,127 @@
+#footer {
+  // --footer-text: #000000;
+  // --footer-subtext: #000000;
+  // --footer-link: #000000;
+  // --footer-contact: #000000;
+  // --footer-icon-filter: brightness(0);
+  // --footer-border: #eadfda;
+
+  // margin-top: 40px;
+  // padding: 28px 0 22px;
+  // border-top: 1px solid var(--footer-border);
+  // color: var(--footer-text);
+  background:
+    radial-gradient(circle at top left, #ff4da6, transparent 60%),
+    radial-gradient(circle at bottom right, #ff99cc, transparent 60%);
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.footer_text {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3.2vw, 52px);
+  align-items: start;
+}
+
+.footer_text1,
+.footer_catalog,
+.footer_contact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer_text1 h1 {
+  margin: 0;
+  font-size: clamp(24px, 2.2vw, 30px);
+}
+
+.footer_text1 p {
+  margin: 0;
+  color: var(--footer-subtext);
+  line-height: 1.55;
+}
+
+.footer_text1 span {
+  font-weight: 700;
+}
+
+.footer_text1 h3,
+.footer_catalog h3 {
+  margin: 0 0 2px;
+  font-size: 18px;
+}
+
+.footer_text1 h4,
+.footer_catalog h4 {
+  margin: 0;
+  color: var(--footer-link);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer_text1 a:hover h4,
+.footer_catalog a:hover h4 {
+  color: #b5665b;
+}
+
+.footer_contact1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer_contact1 img {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: var(--footer-icon-filter);
+}
+
+.footer_contact1 h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--footer-contact);
+}
+
+:global(html[data-theme="dark"]) {
+  #footer {
+    --footer-text: #ffffff;
+    --footer-subtext: #ffffff;
+    --footer-link: #ffffff;
+    --footer-contact: #ffffff;
+    --footer-icon-filter: brightness(0) invert(1);
+    --footer-border: rgba(255, 255, 255, 0.24);
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer_text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  #footer {
+    padding-top: 22px;
+  }
+
+  .footer_text {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .footer_text1,
+  .footer_catalog,
+  .footer_contact {
+    text-align: center;
+    align-items: center;
+  }
+
+  .footer_contact1 {
+    justify-content: center;
+  }
+}

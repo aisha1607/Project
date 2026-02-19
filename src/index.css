@@ -1,0 +1,58 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --site-bg: #f7f5f1;
+    --site-text: #1f1a18;
+  }
+
+  html[data-theme="dark"] {
+    --site-bg: #141a24;
+    --site-text: #f0f3f8;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    overflow-x: clip;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+  }
+
+  body {
+    background-color: var(--site-bg);
+    color: var(--site-text);
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+/* Disable animations while theme class toggles to make color switch instant */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+.container {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1170px;
+  padding-inline: clamp(14px, 2.8vw, 24px);
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding-inline: 0;
+  }
+}
